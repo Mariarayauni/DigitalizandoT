@@ -55,27 +55,34 @@ main .relative.w-72.h-72 > svg { display: block; width: 100%; height: auto; }
 .header-navigation a[aria-current="page"] { background: #e59b9f; color: #0f2b46; font-weight: 700; }
 .header-actions .header-download { display: none; }
 .header-navigation .header-download { display: inline-flex; white-space: normal; min-height: 44px; margin-top: 4px; }
-@media (min-width: 640px) and (max-width: 1023px) {
+@media (min-width: 640px) and (max-width: 1199px) {
   .header-actions .header-download { display: inline-flex; }
-  .header-navigation .header-actions .header-download { display: none; }
+  .header-navigation .header-download { display: none; }
 }
-@media (min-width: 1024px) {
-  :root { --dt-header-height: 112px; }
-  .site-header .site-header-inner { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: 44px 44px; row-gap: 6px; padding-top: 9px; padding-bottom: 9px; }
-  .header-brand { grid-column: 1; grid-row: 1; justify-self: start; }
-  .header-actions { grid-column: 2; grid-row: 1; justify-self: end; }
-  .site-header .header-navigation { position: static; grid-column: 1/-1; grid-row: 2; display: flex !important; flex-direction: row; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 8px; padding: 0; background: transparent; border: none; box-shadow: none; overflow: visible; max-height: none; }
-  .header-navigation a { justify-content: center; text-align: center; white-space: nowrap; padding: 8px 12px; }
+.dt-pdf-short { display: none; }
+/* Escritorio: una única fila, con el menú centrado respecto a la ventana. */
+@media (min-width: 1200px) {
+  :root { --dt-header-height: 80px; }
+  .site-header .site-header-inner { display: grid; grid-template-columns: minmax(0,1fr) max-content minmax(0,1fr); grid-template-rows: 1fr; gap: 12px; padding: 0 clamp(12px,1.5vw,24px); }
+  .header-brand { grid-column: 1; grid-row: 1; justify-self: start; max-width: 100%; }
+  .header-actions { grid-column: 3; grid-row: 1; justify-self: end; gap: 6px; }
+  .site-header .header-navigation, .site-header .header-navigation.dt-open { position: static; grid-column: 2; grid-row: 1; justify-self: center; display: flex !important; flex-direction: row; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 4px; padding: 0; background: transparent; border: none; box-shadow: none; overflow: visible; max-height: none; }
+  .header-navigation a { justify-content: center; text-align: center; white-space: nowrap; padding: 8px 10px; font-size: 13px; }
   .dt-menu-toggle, .header-navigation .header-download { display: none !important; }
   .header-actions .header-download { display: inline-flex; }
 }
-@media (min-width: 1280px) { .header-academic-badge { display: flex; } }
-@media (min-width: 1800px) {
-  :root { --dt-header-height: 80px; }
-  .site-header .site-header-inner { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); grid-template-rows: 1fr; gap: 16px; padding-top: 0; padding-bottom: 0; }
-  .site-header .header-navigation { grid-column: 2; grid-row: 1; justify-self: center; }
-  .header-actions { grid-column: 3; grid-row: 1; }
-  .header-academic-badge { max-width: 275px; }
+@media (min-width: 1200px) and (max-width: 1535px) {
+  .header-actions button { padding: 8px 10px; font-size: 12px; }
+  .header-actions .dt-pdf-full { display: none; }
+  .header-actions .dt-pdf-short { display: inline; }
+}
+@media (min-width: 1536px) {
+  .header-navigation a { font-size: 14px; padding: 8px 10px; }
+  .header-actions { gap: 8px; }
+}
+@media (min-width: 1600px) {
+  .header-academic-badge { display: flex; max-width: 100%; }
+  .header-academic-badge span { font-size: 10px; line-height: 1.25; }
 }
 /* Adaptación fluida de los textos y bloques existentes. */
 @media (max-width: 1023px) {
@@ -144,7 +151,7 @@ main .relative.w-72.h-72 > svg { display: block; width: 100%; height: auto; }
   #contact-centros-modal > div > p { margin-top: 6px; }
 }
 </style>
-</head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed" style="background-color: rgb(250, 246, 247); color: rgb(16, 36, 61);"><header class="site-header bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]" style="background-color: rgba(253, 246, 247, 0.92); border-bottom: 1px solid rgb(241, 213, 216);"><div class="site-header-inner h-20 flex items-center justify-between"><div class="header-brand flex items-center gap-space-md"><a class="flex items-center gap-space-sm shrink-0" data-path="inicio-identidad" href="./index.html"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBznAT7BRiyzHmURW_OplzZrouKEAJ4NTcMEXSyskMFb8Em8W84-0r7SN48wiAhMx_BujvZAmIi-aG-to8ec9cUcFkCe9dDqQAvnYZ6jW8lFwBbgCxwd1A_yCNy9LWxrc7i_QOcO99CeyBlouh2CD5qjhKWCVXfaXnKt2Oc-t_8GIk8JQp6TULnvd_PG3TaSUS9yBbb5cRCFwhhLpRsIsGDe1HvZZLfPHxvpjvIyAx9Dpco9qKNRJ4UB0esSOn-lyw8QA" class="h-10 sm:h-12 w-auto object-contain rounded-md" alt="DigitalizándoT"></a><div class="header-academic-badge hidden xl:flex items-center px-space-sm py-space-xs rounded-full bg-surface-container-high text-on-surface" style="background-color: rgb(249, 213, 216); color: rgb(16, 36, 61); border: 1px solid rgb(241, 188, 194);"><span class="font-badge-code text-badge-code uppercase tracking-wider text-on-surface">Tecnología Educativa · 2.º Pedagogía (2026-2027)</span></div></div><nav class="header-navigation hidden lg:flex items-center" aria-label="Menú principal" data-active-classes="bg-surface-container-highest text-on-surface font-bold rounded-lg" id="dt-main-navigation"><a class="px-3 py-2 rounded-lg font-label-md text-label-md whitespace-nowrap font-bold" data-path="inicio-identidad" href="./index.html" style="background-color: rgb(229, 155, 159); color: rgb(15, 43, 70);" aria-current="page">Inicio &amp; Identidad</a><a class="px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors whitespace-nowrap" data-path="justificacion-dafo" href="./dafo.html">Justificación &amp; DAFO</a><a class="px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors whitespace-nowrap" data-path="mision-objetivos" href="./mision.html">Misión &amp; Objetivos</a><a class="px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors whitespace-nowrap" data-path="servicios-ia" href="./ia.html">Servicios &amp; IA</a></nav><div class="header-actions"><button class="header-download hidden sm:inline-flex items-center justify-center px-space-md py-space-sm rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container-highest hover:text-on-surface transition-all whitespace-nowrap shadow-[0_1px_8px_rgba(0,0,0,0.04)]" type="button" style="background-color: rgb(252, 231, 235); color: rgb(16, 36, 61); border: 1px solid rgb(241, 213, 216);">Descargar Memoria Fase 1 (PDF)</button><button id="open-contact-centros" aria-haspopup="dialog" aria-controls="contact-centros-modal" class="inline-flex items-center justify-center px-space-md py-space-sm rounded-lg bg-secondary text-on-secondary font-label-md text-label-md hover:bg-secondary-container hover:text-on-secondary-container transition-all whitespace-nowrap shadow-[0_1px_8px_rgba(0,0,0,0.04)]" type="button" style="background-color: rgb(212, 123, 129); color: rgb(255, 255, 255); border: 1px solid rgb(200, 105, 112);">Contacto Centros</button><div class="header-profile w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1" style="background-color: rgb(16, 36, 61);"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><button type="button" class="dt-menu-toggle" id="dt-menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="dt-main-navigation"><svg class="dt-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="dt-menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+</head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed" style="background-color: rgb(250, 246, 247); color: rgb(16, 36, 61);"><header class="site-header bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]" style="background-color: rgba(253, 246, 247, 0.92); border-bottom: 1px solid rgb(241, 213, 216);"><div class="site-header-inner h-20 flex items-center justify-between"><div class="header-brand flex items-center gap-space-md"><a class="flex items-center gap-space-sm shrink-0" data-path="inicio-identidad" href="./index.html"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBznAT7BRiyzHmURW_OplzZrouKEAJ4NTcMEXSyskMFb8Em8W84-0r7SN48wiAhMx_BujvZAmIi-aG-to8ec9cUcFkCe9dDqQAvnYZ6jW8lFwBbgCxwd1A_yCNy9LWxrc7i_QOcO99CeyBlouh2CD5qjhKWCVXfaXnKt2Oc-t_8GIk8JQp6TULnvd_PG3TaSUS9yBbb5cRCFwhhLpRsIsGDe1HvZZLfPHxvpjvIyAx9Dpco9qKNRJ4UB0esSOn-lyw8QA" class="h-10 sm:h-12 w-auto object-contain rounded-md" alt="DigitalizándoT"></a><div class="header-academic-badge hidden xl:flex items-center px-space-sm py-space-xs rounded-full bg-surface-container-high text-on-surface" style="background-color: rgb(249, 213, 216); color: rgb(16, 36, 61); border: 1px solid rgb(241, 188, 194);"><span class="font-badge-code text-badge-code uppercase tracking-wider text-on-surface">Tecnología Educativa · 2.º Pedagogía (2026-2027)</span></div></div><nav class="header-navigation hidden lg:flex items-center" aria-label="Menú principal" data-active-classes="bg-surface-container-highest text-on-surface font-bold rounded-lg" id="dt-main-navigation"><a class="px-3 py-2 rounded-lg font-label-md text-label-md whitespace-nowrap font-bold" data-path="inicio-identidad" href="./index.html" style="background-color: rgb(229, 155, 159); color: rgb(15, 43, 70);" aria-current="page">Inicio &amp; Identidad</a><a class="px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors whitespace-nowrap" data-path="justificacion-dafo" href="./dafo.html">Justificación &amp; DAFO</a><a class="px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors whitespace-nowrap" data-path="mision-objetivos" href="./mision.html">Misión &amp; Objetivos</a><a class="px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors whitespace-nowrap" data-path="servicios-ia" href="./ia.html">Servicios &amp; IA</a></nav><div class="header-actions"><button class="header-download hidden sm:inline-flex items-center justify-center px-space-md py-space-sm rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container-highest hover:text-on-surface transition-all whitespace-nowrap shadow-[0_1px_8px_rgba(0,0,0,0.04)]" type="button" style="background-color: rgb(252, 231, 235); color: rgb(16, 36, 61); border: 1px solid rgb(241, 213, 216);" aria-label="Descargar Memoria Fase 1 (PDF)" title="Descargar Memoria Fase 1 (PDF)"><span class="dt-pdf-full">Descargar Memoria Fase 1 (PDF)</span><span class="dt-pdf-short" aria-hidden="true">Memoria PDF</span></button><button id="open-contact-centros" aria-haspopup="dialog" aria-controls="contact-centros-modal" class="inline-flex items-center justify-center px-space-md py-space-sm rounded-lg bg-secondary text-on-secondary font-label-md text-label-md hover:bg-secondary-container hover:text-on-secondary-container transition-all whitespace-nowrap shadow-[0_1px_8px_rgba(0,0,0,0.04)]" type="button" style="background-color: rgb(212, 123, 129); color: rgb(255, 255, 255); border: 1px solid rgb(200, 105, 112);">Contacto Centros</button><div class="header-profile w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1" style="background-color: rgb(16, 36, 61);"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><button type="button" class="dt-menu-toggle" id="dt-menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="dt-main-navigation"><svg class="dt-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="dt-menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
 <!-- Top Ambient Glow Decorator -->
 <div class="relative w-full overflow-hidden">
 <!-- HERO SECTION -->
@@ -971,7 +978,7 @@ Tu navegador no puede reproducir el vídeo. <span class="underline">Abrir recorr
   const header = document.querySelector('.site-header');
   const download = header.querySelector('.header-download');
   const actions = header.querySelector('.header-actions');
-  const mobile = matchMedia('(max-width: 1023px)');
+  const mobile = matchMedia('(max-width: 1199px)');
   const compact = matchMedia('(max-width: 639px)');
   function setOpen(open, restoreFocus = false) {
     nav.classList.toggle('dt-open', open);
