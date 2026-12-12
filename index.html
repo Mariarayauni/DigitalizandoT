@@ -151,6 +151,98 @@ main .relative.w-72.h-72 > svg { display: block; width: 100%; height: auto; }
   #contact-centros-modal > div > p { margin-top: 6px; }
 }
 </style>
+<style id="dt-podcast-disc-style">
+/* Reproductor de podcast: el disco conserva su ángulo al pausar. */
+#podcast-modal { position: fixed; inset: 0; z-index: 120; align-items: center; justify-content: center; background: rgba(11,28,48,.90); padding: 12px; padding: max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); }
+#podcast-modal > .dt-podcast-panel { box-sizing: border-box; width: min(100%,36rem); max-height: 100%; padding: clamp(14px,4vw,28px); overflow: auto; overscroll-behavior: contain; border: 1px solid #f1d5d8; border-radius: 16px; background: #10243d; color: #fff; box-shadow: 0 20px 50px #0005; }
+.dt-podcast-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.dt-podcast-header > div { min-width: 0; }
+#close-podcast { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border: 0; border-radius: 50%; background: transparent; color: white; cursor: pointer; }
+#close-podcast:hover { background: #ffffff20; }
+#close-podcast:focus-visible { outline: 2px solid #e59b9f; outline-offset: 2px; }
+.dt-podcast-art { display: grid; place-items: center; width: 100%; min-width: 0; padding: 12px 0 16px; }
+#dt-podcast-disc { position: relative; display: grid; place-items: center; isolation: isolate; box-sizing: border-box; width: min(100%, clamp(132px, 52vw, 260px)); aspect-ratio: 1 / 1; border-radius: 50%; border: 1px solid #ffffffa0; box-shadow: 0 12px 28px #0006, inset 0 0 0 3px #ffffff38, inset 0 0 0 5px #18344e30; background: repeating-radial-gradient(circle, transparent 0 3px, #ffffff35 4px, #152b4624 5px, transparent 6px 9px), conic-gradient(from 25deg,#f9d5d8 0deg,#ecf2fa 35deg,#91a8bd 74deg,#f9f6f2 104deg,#e59b9f 143deg,#f8e9eb 171deg,#8babc8 211deg,#f8f9ff 252deg,#d9a1aa 290deg,#dce9ff 328deg,#f9d5d8 360deg); animation: dt-podcast-spin 9s linear infinite; animation-play-state: paused; }
+#dt-podcast-disc::before { content: ''; position: absolute; inset: 15%; border: 1px solid #ffffff8c; border-radius: 50%; box-shadow: 0 0 0 3px #ffffff25, inset 0 0 0 4px #10243d12; pointer-events: none; }
+#dt-podcast-disc.dt-playing { animation-play-state: running; }
+.dt-podcast-disc-label { display: grid; place-items: center; width: 57%; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; background: #fafbfc; border: 2px solid #f1d5d8; box-shadow: 0 0 0 5px #10243d18, 0 0 0 7px #ffffff70; }
+.dt-podcast-disc-label img { display: block; width: 89%; height: 89%; object-fit: contain; }
+.dt-podcast-controls { min-width: 0; width: 100%; }
+#podcast-audio { display: none; }
+/* Controles personalizados, uniformes en todos los navegadores. */
+.dt-podcast-controls { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 2px; }
+#dt-podcast-toggle { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: #e59b9f; color: #10243d; cursor: pointer; transition: background-color .15s, transform .15s; -webkit-tap-highlight-color: transparent; }
+#dt-podcast-toggle svg { display: block; width: 25px; height: 25px; }
+#dt-podcast-toggle .dt-icon-play { margin-left: 3px; }
+#dt-podcast-toggle[aria-pressed="false"] .dt-icon-pause, #dt-podcast-toggle[aria-pressed="true"] .dt-icon-play { display: none; }
+@media (hover: hover) { #dt-podcast-toggle:hover { background: #f9d5d8; transform: scale(1.05); } }
+#dt-podcast-toggle:active { transform: scale(.96); }
+#dt-podcast-toggle:focus-visible, #dt-podcast-progress:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.dt-podcast-timeline { width: 100%; min-width: 0; }
+#dt-podcast-progress { --dt-progress: 0%; display: block; -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: 34px; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+#dt-podcast-progress::-webkit-slider-runnable-track { height: 5px; border-radius: 99px; background: linear-gradient(to right,#e59b9f 0%,#e59b9f var(--dt-progress),#ffffff36 var(--dt-progress),#ffffff36 100%); }
+#dt-podcast-progress::-moz-range-track { height: 5px; border-radius: 99px; background: #ffffff36; }
+#dt-podcast-progress::-moz-range-progress { height: 5px; border-radius: 99px; background: #e59b9f; }
+#dt-podcast-progress::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 15px; height: 15px; margin-top: -5px; background: #fafbfc; border: 0; border-radius: 50%; box-shadow: 0 1px 5px #0005; }
+#dt-podcast-progress::-moz-range-thumb { width: 15px; height: 15px; border: 0; border-radius: 50%; background: #fafbfc; box-shadow: 0 1px 5px #0005; }
+#dt-podcast-progress:disabled { opacity: .55; cursor: default; }
+.dt-podcast-times { display: flex; justify-content: space-between; gap: 8px; color: #d7dce5; font: 500 12px/1.35 Inter,system-ui,sans-serif; font-variant-numeric: tabular-nums; margin-top: -4px; }
+@media (orientation: landscape) and (max-height: 480px) { #dt-podcast-toggle { width: 52px; height: 52px; } .dt-podcast-controls { gap: 4px; } }
+@media (prefers-reduced-motion: reduce) { #dt-podcast-toggle { transition: none; } }
+#dt-podcast-status { margin: 0 0 2px; text-align: center; color: #f9d5d8; font-size: .875rem; line-height: 1.4; overflow-wrap: anywhere; }
+@keyframes dt-podcast-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (max-width: 359px) { .dt-podcast-art { padding: 8px 0 12px; } }
+@media (orientation: landscape) and (max-height: 480px) {
+  #podcast-modal > .dt-podcast-panel { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 8px 14px; padding: 12px; }
+  .dt-podcast-header { grid-column: 1 / -1; margin: 0; }
+  .dt-podcast-art { padding: 3px; }
+  #dt-podcast-disc { width: min(100%, 170px, max(84px,calc(100vh - 135px))); width: min(100%, 170px, max(84px,calc(100dvh - 135px))); }
+}
+@media (prefers-reduced-motion: reduce) { #dt-podcast-disc.dt-playing { animation-play-state: paused; } }
+</style>
+<style id="dt-anuncio-player-style">
+/* Controles personalizados, uniformes en todos los navegadores. */
+.dt-anuncio-controls { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; padding: 12px clamp(14px, 3vw, 24px) 14px; background: #10243d; }
+#dt-anuncio-toggle { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: #e59b9f; color: #10243d; cursor: pointer; transition: background-color .15s, transform .15s; -webkit-tap-highlight-color: transparent; }
+#dt-anuncio-toggle svg { display: block; width: 25px; height: 25px; }
+#dt-anuncio-toggle .dt-icon-play { margin-left: 3px; }
+#dt-anuncio-toggle[aria-pressed="false"] .dt-icon-pause, #dt-anuncio-toggle[aria-pressed="true"] .dt-icon-play { display: none; }
+@media (hover: hover) { #dt-anuncio-toggle:hover { background: #f9d5d8; transform: scale(1.05); } }
+#dt-anuncio-toggle:active { transform: scale(.96); }
+#dt-anuncio-toggle:focus-visible, #dt-anuncio-progress:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.dt-anuncio-timeline { width: 100%; min-width: 0; }
+#dt-anuncio-progress { --dt-progress: 0%; display: block; -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: 34px; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+#dt-anuncio-progress::-webkit-slider-runnable-track { height: 5px; border-radius: 99px; background: linear-gradient(to right,#e59b9f 0%,#e59b9f var(--dt-progress),#ffffff36 var(--dt-progress),#ffffff36 100%); }
+#dt-anuncio-progress::-moz-range-track { height: 5px; border-radius: 99px; background: #ffffff36; }
+#dt-anuncio-progress::-moz-range-progress { height: 5px; border-radius: 99px; background: #e59b9f; }
+#dt-anuncio-progress::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 15px; height: 15px; margin-top: -5px; background: #fafbfc; border: 0; border-radius: 50%; box-shadow: 0 1px 5px #0005; }
+#dt-anuncio-progress::-moz-range-thumb { width: 15px; height: 15px; border: 0; border-radius: 50%; background: #fafbfc; box-shadow: 0 1px 5px #0005; }
+#dt-anuncio-progress:disabled { opacity: .55; cursor: default; }
+.dt-anuncio-times { display: flex; justify-content: space-between; gap: 8px; color: #d7dce5; font: 500 12px/1.35 Inter,system-ui,sans-serif; font-variant-numeric: tabular-nums; margin-top: -4px; }
+@media (orientation: landscape) and (max-height: 480px) { #dt-anuncio-toggle { width: 52px; height: 52px; } .dt-anuncio-controls { gap: 4px; } }
+@media (prefers-reduced-motion: reduce) { #dt-anuncio-toggle { transition: none; } }
+
+/* El vídeo y los controles ocupan espacios independientes. */
+.dt-anuncio-controls[hidden] { display: none; }
+#anuncio-modal { overflow-y: auto; }
+#anuncio-panel { overflow-y: auto; overscroll-behavior: contain; border-radius: 16px; }
+#anuncio-panel > .anuncio-toolbar { min-height: 48px; }
+#anuncio-stage { max-height: none; flex: 0 0 auto; margin: 0 auto; }
+#anuncio-video { cursor: pointer; }
+.dt-anuncio-buttons { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: 100%; gap: 8px; }
+.dt-anuncio-side { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #d7dce5; cursor: pointer; padding: 0; }
+.dt-anuncio-side svg { width: 21px; height: 21px; display: block; }
+.dt-anuncio-side:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (hover: hover) { .dt-anuncio-side:hover { background: #ffffff20; color: #fff; } }
+#dt-anuncio-mute { justify-self: start; }
+#dt-anuncio-fullscreen { justify-self: end; }
+#dt-anuncio-fullscreen[hidden] { display: none; }
+#dt-anuncio-mute[aria-pressed="true"] .dt-sound-on, #dt-anuncio-mute[aria-pressed="false"] .dt-sound-off { display: none; }
+#dt-anuncio-fullscreen[aria-pressed="true"] .dt-expand, #dt-anuncio-fullscreen[aria-pressed="false"] .dt-collapse { display: none; }
+#anuncio-panel:fullscreen { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100% !important; height: 100%; max-width: none; max-height: none; border: 0; border-radius: 0; background: #10243d; }
+#anuncio-panel:fullscreen > .anuncio-toolbar, #anuncio-panel:fullscreen > .dt-anuncio-controls { width: 100%; flex: 0 0 auto; }
+@media (max-height: 480px) { .dt-anuncio-controls { padding: 5px 12px 7px; gap: 2px; } #dt-anuncio-toggle { width: 44px; height: 44px; } #dt-anuncio-toggle svg { width: 22px; height: 22px; } #dt-anuncio-progress { height: 28px; } #anuncio-panel > .anuncio-toolbar { min-height: 36px; } }
+
+</style>
 </head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed" style="background-color: rgb(250, 246, 247); color: rgb(16, 36, 61);"><header class="site-header bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]" style="background-color: rgba(253, 246, 247, 0.92); border-bottom: 1px solid rgb(241, 213, 216);"><div class="site-header-inner h-20 flex items-center justify-between"><div class="header-brand flex items-center gap-space-md"><a class="flex items-center gap-space-sm shrink-0" data-path="inicio-identidad" href="./index.html"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBznAT7BRiyzHmURW_OplzZrouKEAJ4NTcMEXSyskMFb8Em8W84-0r7SN48wiAhMx_BujvZAmIi-aG-to8ec9cUcFkCe9dDqQAvnYZ6jW8lFwBbgCxwd1A_yCNy9LWxrc7i_QOcO99CeyBlouh2CD5qjhKWCVXfaXnKt2Oc-t_8GIk8JQp6TULnvd_PG3TaSUS9yBbb5cRCFwhhLpRsIsGDe1HvZZLfPHxvpjvIyAx9Dpco9qKNRJ4UB0esSOn-lyw8QA" class="h-10 sm:h-12 w-auto object-contain rounded-md" alt="DigitalizándoT"></a><div class="header-academic-badge hidden xl:flex items-center px-space-sm py-space-xs rounded-full bg-surface-container-high text-on-surface" style="background-color: rgb(249, 213, 216); color: rgb(16, 36, 61); border: 1px solid rgb(241, 188, 194);"><span class="font-badge-code text-badge-code uppercase tracking-wider text-on-surface">Tecnología Educativa · 2.º Pedagogía (2026-2027)</span></div></div><nav class="header-navigation hidden lg:flex items-center" aria-label="Menú principal" data-active-classes="bg-surface-container-highest text-on-surface font-bold rounded-lg" id="dt-main-navigation"><a class="px-3 py-2 rounded-lg font-label-md text-label-md whitespace-nowrap font-bold" data-path="inicio-identidad" href="./index.html" style="background-color: rgb(229, 155, 159); color: rgb(15, 43, 70);" aria-current="page">Inicio &amp; Identidad</a><a class="px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors whitespace-nowrap" data-path="justificacion-dafo" href="./dafo.html">Justificación &amp; DAFO</a><a class="px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors whitespace-nowrap" data-path="mision-objetivos" href="./mision.html">Misión &amp; Objetivos</a><a class="px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors whitespace-nowrap" data-path="servicios-ia" href="./ia.html">Servicios &amp; IA</a></nav><div class="header-actions"><button class="header-download hidden sm:inline-flex items-center justify-center px-space-md py-space-sm rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container-highest hover:text-on-surface transition-all whitespace-nowrap shadow-[0_1px_8px_rgba(0,0,0,0.04)]" type="button" onclick="window.open('./DIGITALIZ%C3%81NDOT%20MARIA%20RAYA,%20ALBA%20MONTES,%20CARMEN%20OCA%C3%91A.pdf', '_blank', 'noopener,noreferrer')" style="background-color: rgb(252, 231, 235); color: rgb(16, 36, 61); border: 1px solid rgb(241, 213, 216);" aria-label="Ver Memoria Fase 1 (PDF)" title="Ver Memoria Fase 1 (PDF)"><span class="dt-pdf-full">Ver Memoria Fase 1 (PDF)</span><span class="dt-pdf-short" aria-hidden="true">Ver PDF</span></button><button id="open-contact-centros" aria-haspopup="dialog" aria-controls="contact-centros-modal" class="inline-flex items-center justify-center px-space-md py-space-sm rounded-lg bg-secondary text-on-secondary font-label-md text-label-md hover:bg-secondary-container hover:text-on-secondary-container transition-all whitespace-nowrap shadow-[0_1px_8px_rgba(0,0,0,0.04)]" type="button" style="background-color: rgb(212, 123, 129); color: rgb(255, 255, 255); border: 1px solid rgb(200, 105, 112);">Contacto Centros</button><div class="header-profile w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1" style="background-color: rgb(16, 36, 61);"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><button type="button" class="dt-menu-toggle" id="dt-menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="dt-main-navigation"><svg class="dt-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="dt-menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
 <!-- Top Ambient Glow Decorator -->
 <div class="relative w-full overflow-hidden">
@@ -668,13 +760,27 @@ Tu navegador no puede reproducir el vídeo. <span class="underline">Abrir recorr
     </video>
     <div id="anuncio-notice" role="status" hidden></div>
     </div>
+    <div class="dt-anuncio-controls" hidden>
+      <div class="dt-anuncio-buttons">
+<button id="dt-anuncio-mute" class="dt-anuncio-side" type="button" aria-label="Silenciar vídeo" aria-pressed="false" title="Silenciar o activar sonido"><svg class="dt-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg><svg class="dt-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6m0-6-5 6"/></svg></button>
+    <button id="dt-anuncio-toggle" type="button" aria-label="Reproducir anuncio" aria-pressed="false">
+      <svg class="dt-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8a1 1 0 0 1 1.5-.86l13 8.2a1 1 0 0 1 0 1.72l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg>
+      <svg class="dt-icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+    </button>
+<button id="dt-anuncio-fullscreen" class="dt-anuncio-side" type="button" aria-label="Pantalla completa" aria-pressed="false" title="Pantalla completa"><svg class="dt-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><svg class="dt-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></button>
+      </div>
+    <div class="dt-anuncio-timeline">
+      <input id="dt-anuncio-progress" type="range" min="0" max="100" value="0" step="0.01" disabled aria-label="Posición del vídeo" aria-valuetext="0:00">
+      <div class="dt-anuncio-times"><span id="dt-anuncio-elapsed">0:00</span><span id="dt-anuncio-duration">--:--</span></div>
+    </div>
+    </div>
   </div>
 </div>
 
 <!-- MODAL: PODCAST -->
 <div id="podcast-modal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-[#0b1c30]/90 p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="podcast-title">
-  <div class="relative w-full max-w-xl overflow-hidden rounded-xl border border-[#f1d5d8] bg-[#10243d] p-5 shadow-2xl sm:p-7">
-    <div class="mb-5 flex items-center justify-between gap-4">
+  <div class="dt-podcast-panel relative w-full max-w-xl rounded-xl border border-[#f1d5d8] bg-[#10243d] p-5 shadow-2xl sm:p-7">
+    <div class="dt-podcast-header">
       <div>
         <h2 id="podcast-title" class="font-headline-md text-headline-md font-bold text-white">Podcast · DigitalizándoT</h2>
         <p class="mt-1 text-sm text-white/75">Escucha nuestro podcast</p>
@@ -683,10 +789,26 @@ Tu navegador no puede reproducir el vídeo. <span class="underline">Abrir recorr
         <span class="material-symbols-outlined" aria-hidden="true">close</span>
       </button>
     </div>
-    <audio id="podcast-audio" class="w-full" controls preload="metadata">
+    <div class="dt-podcast-art" aria-hidden="true">
+      <div id="dt-podcast-disc">
+        <div class="dt-podcast-disc-label"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBznAT7BRiyzHmURW_OplzZrouKEAJ4NTcMEXSyskMFb8Em8W84-0r7SN48wiAhMx_BujvZAmIi-aG-to8ec9cUcFkCe9dDqQAvnYZ6jW8lFwBbgCxwd1A_yCNy9LWxrc7i_QOcO99CeyBlouh2CD5qjhKWCVXfaXnKt2Oc-t_8GIk8JQp6TULnvd_PG3TaSUS9yBbb5cRCFwhhLpRsIsGDe1HvZZLfPHxvpjvIyAx9Dpco9qKNRJ4UB0esSOn-lyw8QA" alt="" decoding="async" draggable="false"></div>
+      </div>
+    </div>
+    <div class="dt-podcast-controls">
+    <p id="dt-podcast-status" role="status" aria-live="polite">En pausa</p>
+    <button id="dt-podcast-toggle" type="button" aria-label="Reproducir podcast" aria-pressed="false">
+      <svg class="dt-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8a1 1 0 0 1 1.5-.86l13 8.2a1 1 0 0 1 0 1.72l-13 8.2A1 1 0 0 1 6 20.2Z"/></svg>
+      <svg class="dt-icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+    </button>
+    <div class="dt-podcast-timeline">
+      <input id="dt-podcast-progress" type="range" min="0" max="100" value="0" step="0.01" disabled aria-label="Posición del podcast" aria-valuetext="0:00">
+      <div class="dt-podcast-times"><span id="dt-podcast-elapsed">0:00</span><span id="dt-podcast-duration">--:--</span></div>
+    </div>
+    <audio id="podcast-audio" preload="metadata">
       <source src=".\PODCAST_BUENO_DIGITALIZANDOT.m4a" type="audio/mp4">
       Tu navegador no puede reproducir este audio. Comprueba que PODCAST_BUENO_DIGITALIZANDOT.m4a está en la misma carpeta que este HTML.
     </audio>
+    </div>
   </div>
 </div>
 
@@ -694,8 +816,9 @@ Tu navegador no puede reproducir el vídeo. <span class="underline">Abrir recorr
 <div id="contact-centros-modal" class="fixed inset-0 z-[130] hidden items-center justify-center bg-[#0b1c30]/90 p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="contact-centros-title">
   <div class="relative flex max-h-[95vh] w-full max-w-4xl flex-col items-center rounded-2xl border border-[#f1d5d8] bg-[#fdf6f7] p-4 shadow-2xl sm:p-6">
     <div class="mb-4 flex w-full items-center justify-between gap-4">
-      <div class="flex min-w-0 items-center gap-3">
-        <h2 id="contact-centros-title" class="font-headline-md text-headline-md font-bold text-[#10243d]">Contacto Centros</h2>
+      <div class="flex min-w-0 items-center gap-3" style="gap:clamp(4px,1.5vw,12px);flex:1;">
+        <h2 style="min-width:0;overflow-wrap:normal;" id="contact-centros-title" class="font-headline-md text-headline-md font-bold text-[#10243d]">Contacto Centros</h2>
+        <div class="dt-contact-socials" style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
         <a href="https://www.instagram.com/digitalizaandot?lqvp=MTZmdzNwaWNqb3B6Zw==" target="_blank" rel="noopener noreferrer" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d47b81]" aria-label="Visitar Instagram de DigitalizándoT (abre en una nueva pestaña)" title="Instagram de DigitalizándoT">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true" focusable="false">
             <defs>
@@ -713,6 +836,14 @@ Tu navegador no puede reproducir el vídeo. <span class="underline">Abrir recorr
             <circle cx="33" cy="15" r="2" fill="#fff"/>
           </svg>
         </a>
+        <a href="https://youtube.com/@digitalizaandot?si=fSM3V-c-EWATDFqb" target="_blank" rel="noopener noreferrer" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d47b81]" aria-label="Visitar YouTube de DigitalizándoT (abre en una nueva pestaña)" title="YouTube de DigitalizándoT">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true" focusable="false">
+            <rect width="48" height="48" rx="12" fill="#FF0033"/>
+            <path d="M37 18.5c0-3-1.6-4.5-4.5-4.8a98 98 0 0 0-17 0C12.6 14 11 15.5 11 18.5v11c0 3 1.6 4.5 4.5 4.8a98 98 0 0 0 17 0c2.9-.3 4.5-1.8 4.5-4.8z" fill="#fff"/>
+            <path d="m21 19 9 5-9 5z" fill="#FF0033"/>
+          </svg>
+        </a>
+        </div>
       </div>
       <button id="close-contact-centros" type="button" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#10243d] transition-colors hover:bg-[#f9d5d8]" aria-label="Cerrar tarjeta">
         <span class="material-symbols-outlined" aria-hidden="true">close</span>
@@ -779,16 +910,94 @@ Tu navegador no puede reproducir el vídeo. <span class="underline">Abrir recorr
   const stage = document.getElementById('anuncio-stage');
   const notice = document.getElementById('anuncio-notice');
   const toolbar = panel.querySelector('.anuncio-toolbar');
+  const controls = panel.querySelector('.dt-anuncio-controls');
+  const toggle = document.getElementById('dt-anuncio-toggle');
+  const progress = document.getElementById('dt-anuncio-progress');
+  const elapsed = document.getElementById('dt-anuncio-elapsed');
+  const duration = document.getElementById('dt-anuncio-duration');
+  const mute = document.getElementById('dt-anuncio-mute');
+  const fullscreen = document.getElementById('dt-anuncio-fullscreen');
   let previouslyFocused = null;
+  video.controls = false;
+  controls.hidden = false;
+  const canFullscreen = !!(panel.requestFullscreen && document.fullscreenEnabled);
+  fullscreen.hidden = !canFullscreen && typeof video.webkitEnterFullscreen !== 'function';
+  function formatTime(value) {
+    if (!Number.isFinite(value) || value < 0) return '--:--';
+    const seconds = Math.floor(value), hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor(seconds / 60) % 60, remainder = String(seconds % 60).padStart(2, '0');
+    return hours ? hours + ':' + String(minutes).padStart(2, '0') + ':' + remainder : minutes + ':' + remainder;
+  }
+  function syncButton() {
+    const active = !video.paused && !video.ended && !video.error;
+    toggle.setAttribute('aria-pressed', String(active));
+    toggle.setAttribute('aria-label', active ? 'Pausar anuncio' : 'Reproducir anuncio');
+  }
+  function syncTimeline() {
+    const valid = Number.isFinite(video.duration) && video.duration > 0;
+    const time = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+    const percent = valid ? Math.min(100, Math.max(0, time / video.duration * 100)) : 0;
+    progress.disabled = !valid;
+    progress.value = String(percent);
+    progress.style.setProperty('--dt-progress', percent + '%');
+    elapsed.textContent = formatTime(time);
+    duration.textContent = valid ? formatTime(video.duration) : '--:--';
+    progress.setAttribute('aria-valuetext', formatTime(time) + (valid ? ' de ' + formatTime(video.duration) : ''));
+  }
+  function requestPlayback() {
+    const attempt = video.play();
+    if (attempt && typeof attempt.catch === 'function') attempt.catch(syncButton);
+    syncButton();
+  }
+  function togglePlayback() {
+    if (!video.paused && !video.ended) video.pause();
+    else { if (video.ended) video.currentTime = 0; requestPlayback(); }
+    syncButton();
+  }
+  toggle.addEventListener('click', togglePlayback);
+  video.addEventListener('click', togglePlayback);
+  progress.addEventListener('input', () => {
+    if (Number.isFinite(video.duration) && video.duration > 0) {
+      video.currentTime = Number(progress.value) / 100 * video.duration;
+      syncTimeline();
+    }
+  });
+  ['play','pause','ended','error','emptied'].forEach(event => video.addEventListener(event, syncButton));
+  ['loadedmetadata','durationchange','timeupdate','seeking','seeked','ended','emptied','error'].forEach(event => video.addEventListener(event, syncTimeline));
+  function syncMute() {
+    const muted = video.muted || video.volume === 0;
+    mute.setAttribute('aria-pressed', String(muted));
+    mute.setAttribute('aria-label', muted ? 'Activar sonido' : 'Silenciar vídeo');
+  }
+  mute.addEventListener('click', () => { if (video.volume === 0) { video.volume = 1; video.muted = false; } else video.muted = !video.muted; syncMute(); });
+  video.addEventListener('volumechange', syncMute);
+  fullscreen.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement === panel) await document.exitFullscreen();
+      else if (canFullscreen) await panel.requestFullscreen();
+      else if (typeof video.webkitEnterFullscreen === 'function') { video.controls = true; video.webkitEnterFullscreen(); }
+    } catch (error) { video.controls = false; }
+  });
+  video.addEventListener('webkitendfullscreen', () => { video.controls = false; });
+  document.addEventListener('fullscreenchange', () => {
+    const active = document.fullscreenElement === panel;
+    fullscreen.setAttribute('aria-pressed', String(active));
+    fullscreen.setAttribute('aria-label', active ? 'Salir de pantalla completa' : 'Pantalla completa');
+    requestAnimationFrame(fitVideo);
+  });
+  syncButton(); syncTimeline(); syncMute();
   function fitVideo() {
     if (modal.classList.contains('hidden')) return;
     const css = getComputedStyle(modal);
-    const availableWidth = modal.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight) - 2;
-    const availableHeight = modal.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) - toolbar.offsetHeight - 2;
+    const isFull = document.fullscreenElement === panel;
+    const availableWidth = Math.max(1, isFull ? panel.clientWidth : modal.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight) - 2);
+    const availableHeight = Math.max(64, (isFull ? panel.clientHeight : modal.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) - 2) - toolbar.offsetHeight - controls.offsetHeight);
     const ratio = video.videoWidth > 0 && video.videoHeight > 0 ? video.videoWidth / video.videoHeight : 16 / 9;
-    const width = Math.max(1, Math.floor(Math.min(1022, availableWidth, availableHeight * ratio)));
-    panel.style.width = (width + 2) + 'px';
-    stage.style.height = Math.max(1, Math.floor(width / ratio)) + 'px';
+    const videoWidth = Math.max(1, Math.floor(Math.min(isFull ? availableWidth : 1022, availableWidth, availableHeight * ratio)));
+    const panelWidth = Math.min(availableWidth, Math.max(Math.min(340, availableWidth), videoWidth));
+    panel.style.width = (panelWidth + 2) + 'px';
+    stage.style.width = videoWidth + 'px';
+    stage.style.height = Math.max(1, Math.floor(videoWidth / ratio)) + 'px';
   }
   function checkVideo() {
     if (video.error) {
@@ -806,6 +1015,7 @@ Tu navegador no puede reproducir el vídeo. <span class="underline">Abrir recorr
   video.addEventListener('loadeddata', checkVideo);
   video.addEventListener('resize', checkVideo);
   video.addEventListener('error', checkVideo);
+  video.querySelectorAll('source').forEach(source => source.addEventListener('error', () => { notice.textContent = 'No se ha podido cargar el vídeo. Comprueba que el MP4 está en la misma carpeta.'; notice.hidden = false; }));
   window.addEventListener('resize', fitVideo);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', fitVideo);
   function openModal() {
@@ -816,12 +1026,14 @@ Tu navegador no puede reproducir el vídeo. <span class="underline">Abrir recorr
     checkVideo();
     requestAnimationFrame(fitVideo);
     closeButton.focus();
-    const playAttempt = video.play();
-    if (playAttempt && typeof playAttempt.catch === 'function') playAttempt.catch(() => {});
+    requestPlayback();
+    syncTimeline();
   }
   function closeModal() {
+    if (document.fullscreenElement === panel) document.exitFullscreen().catch(() => {});
     video.pause();
     if (video.readyState >= 1) video.currentTime = 0;
+    syncButton(); syncTimeline();
     modal.classList.add('hidden');
     modal.classList.remove('flex');
     document.body.style.overflow = '';
@@ -833,7 +1045,7 @@ Tu navegador no puede reproducir el vídeo. <span class="underline">Abrir recorr
     if (event.target === modal) closeModal();
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    if (event.key === 'Escape' && !modal.classList.contains('hidden') && document.fullscreenElement !== panel) closeModal();
   });
 })();
 
@@ -842,7 +1054,82 @@ Tu navegador no puede reproducir el vídeo. <span class="underline">Abrir recorr
   const openButton = document.getElementById('open-podcast');
   const closeButton = document.getElementById('close-podcast');
   const audio = document.getElementById('podcast-audio');
-  if (!modal || !openButton || !closeButton || !audio) return;
+  const disc = document.getElementById('dt-podcast-disc');
+  const status = document.getElementById('dt-podcast-status');
+  const toggle = document.getElementById('dt-podcast-toggle');
+  const progress = document.getElementById('dt-podcast-progress');
+  const elapsed = document.getElementById('dt-podcast-elapsed');
+  const duration = document.getElementById('dt-podcast-duration');
+  if (!modal || !openButton || !closeButton || !audio || !disc || !status || !toggle || !progress || !elapsed || !duration) return;
+
+  function formatTime(value) {
+    if (!Number.isFinite(value) || value < 0) return '--:--';
+    const seconds = Math.floor(value);
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor(seconds / 60) % 60;
+    const remainder = String(seconds % 60).padStart(2, '0');
+    return hours ? hours + ':' + String(minutes).padStart(2, '0') + ':' + remainder : minutes + ':' + remainder;
+  }
+  function syncButton() {
+    const active = !audio.paused && !audio.ended && !audio.error;
+    toggle.setAttribute('aria-pressed', String(active));
+    toggle.setAttribute('aria-label', active ? 'Pausar podcast' : 'Reproducir podcast');
+  }
+  function syncTimeline() {
+    const valid = Number.isFinite(audio.duration) && audio.duration > 0;
+    const time = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+    const percent = valid ? Math.min(100, Math.max(0, time / audio.duration * 100)) : 0;
+    progress.disabled = !valid;
+    progress.value = String(percent);
+    progress.style.setProperty('--dt-progress', percent + '%');
+    elapsed.textContent = formatTime(time);
+    duration.textContent = valid ? formatTime(audio.duration) : '--:--';
+    progress.setAttribute('aria-valuetext', formatTime(time) + (valid ? ' de ' + formatTime(audio.duration) : ''));
+  }
+  function requestPlayback() {
+    const attempt = audio.play();
+    if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {
+      if (isOpen() && audio.paused) setPlayback(false, audio.error ? 'No se ha podido cargar el podcast.' : 'Pulsa reproducir para escuchar el podcast.');
+      syncButton();
+    });
+    syncButton();
+  }
+  toggle.addEventListener('click', () => {
+    if (!audio.paused && !audio.ended) audio.pause();
+    else { if (audio.ended) audio.currentTime = 0; requestPlayback(); }
+    syncButton();
+  });
+  progress.addEventListener('input', () => {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      audio.currentTime = Number(progress.value) / 100 * audio.duration;
+      syncTimeline();
+    }
+  });
+  ['play','pause','ended','error','emptied'].forEach(event => audio.addEventListener(event, syncButton));
+  ['loadedmetadata','durationchange','timeupdate','seeking','seeked','ended','emptied','error'].forEach(event => audio.addEventListener(event, syncTimeline));
+  syncButton();
+  syncTimeline();
+
+  function setPlayback(active, message) {
+    // Solo cambia el estado de la animación: nunca se reinicia su fase al pausar.
+    disc.classList.toggle('dt-playing', active);
+    if (status.textContent !== message) status.textContent = message;
+  }
+  function isOpen() { return !modal.classList.contains('hidden'); }
+  function onPlaying() {
+    if (isOpen() && !audio.paused && !audio.ended && !audio.seeking) setPlayback(true, 'Reproduciendo');
+  }
+  audio.addEventListener('playing', onPlaying);
+  audio.addEventListener('play', () => { if (isOpen() && !disc.classList.contains('dt-playing')) setPlayback(false, 'Cargando audio…'); });
+  audio.addEventListener('pause', () => setPlayback(false, audio.ended ? 'Podcast finalizado' : 'En pausa'));
+  audio.addEventListener('ended', () => setPlayback(false, 'Podcast finalizado'));
+  audio.addEventListener('waiting', () => { if (isOpen() && !audio.paused) setPlayback(false, 'Cargando audio…'); });
+  audio.addEventListener('seeking', () => { if (isOpen() && !audio.paused) setPlayback(false, 'Cargando audio…'); });
+  // Algunos navegadores no repiten «playing» tras un salto dentro del audio.
+  audio.addEventListener('timeupdate', () => { if (audio.readyState >= 3) onPlaying(); });
+  function onAudioError() { if (isOpen()) setPlayback(false, 'No se ha podido cargar el podcast.'); }
+  audio.addEventListener('error', onAudioError);
+  audio.querySelectorAll('source').forEach(source => source.addEventListener('error', onAudioError));
 
   let previouslyFocused = null;
   function openModal() {
@@ -851,12 +1138,16 @@ Tu navegador no puede reproducir el vídeo. <span class="underline">Abrir recorr
     modal.classList.add('flex');
     document.body.style.overflow = 'hidden';
     closeButton.focus();
-    const playAttempt = audio.play();
-    if (playAttempt && typeof playAttempt.catch === 'function') playAttempt.catch(() => {});
+    setPlayback(false, 'Cargando audio…');
+    requestPlayback();
+    syncTimeline();
   }
   function closeModal() {
+    setPlayback(false, 'En pausa');
     audio.pause();
     audio.currentTime = 0;
+    syncButton();
+    syncTimeline();
     modal.classList.add('hidden');
     modal.classList.remove('flex');
     document.body.style.overflow = '';

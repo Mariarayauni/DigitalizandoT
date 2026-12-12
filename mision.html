@@ -868,8 +868,9 @@ main .relative.w-72.h-72 > svg { display: block; width: 100%; height: auto; }
 <div id="contact-centros-modal" class="fixed inset-0 z-[130] hidden items-center justify-center bg-[#0b1c30]/90 p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="contact-centros-title">
   <div class="relative flex max-h-[95vh] w-full max-w-4xl flex-col items-center rounded-2xl border border-[#f1d5d8] bg-[#fdf6f7] p-4 shadow-2xl sm:p-6">
     <div class="mb-4 flex w-full items-center justify-between gap-4">
-      <div class="flex min-w-0 items-center gap-3">
-        <h2 id="contact-centros-title" class="font-headline-md text-headline-md font-bold text-[#10243d]">Contacto Centros</h2>
+      <div class="flex min-w-0 items-center gap-3" style="gap:clamp(4px,1.5vw,12px);flex:1;">
+        <h2 style="min-width:0;overflow-wrap:normal;" id="contact-centros-title" class="font-headline-md text-headline-md font-bold text-[#10243d]">Contacto Centros</h2>
+        <div class="dt-contact-socials" style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
         <a href="https://www.instagram.com/digitalizaandot?lqvp=MTZmdzNwaWNqb3B6Zw==" target="_blank" rel="noopener noreferrer" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d47b81]" aria-label="Visitar Instagram de DigitalizándoT (abre en una nueva pestaña)" title="Instagram de DigitalizándoT">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true" focusable="false">
             <defs>
@@ -887,6 +888,14 @@ main .relative.w-72.h-72 > svg { display: block; width: 100%; height: auto; }
             <circle cx="33" cy="15" r="2" fill="#fff"/>
           </svg>
         </a>
+        <a href="https://youtube.com/@digitalizaandot?si=fSM3V-c-EWATDFqb" target="_blank" rel="noopener noreferrer" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d47b81]" aria-label="Visitar YouTube de DigitalizándoT (abre en una nueva pestaña)" title="YouTube de DigitalizándoT">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true" focusable="false">
+            <rect width="48" height="48" rx="12" fill="#FF0033"/>
+            <path d="M37 18.5c0-3-1.6-4.5-4.5-4.8a98 98 0 0 0-17 0C12.6 14 11 15.5 11 18.5v11c0 3 1.6 4.5 4.5 4.8a98 98 0 0 0 17 0c2.9-.3 4.5-1.8 4.5-4.8z" fill="#fff"/>
+            <path d="m21 19 9 5-9 5z" fill="#FF0033"/>
+          </svg>
+        </a>
+        </div>
       </div>
       <button id="close-contact-centros" type="button" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#10243d] transition-colors hover:bg-[#f9d5d8]" aria-label="Cerrar tarjeta">
         <span class="material-symbols-outlined" aria-hidden="true">close</span>
